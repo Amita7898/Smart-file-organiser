@@ -25,3 +25,8 @@ dist/
 backups/
 .vscode/
 .idea/
+
+# Distributed demo/benchmark runtime data (never commit secrets or object stores).
+.sfo-demo/
+benchmark-results.json
+benchmark-results.md

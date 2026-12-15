@@ -5,6 +5,8 @@ import threading
 from pathlib import Path
 
 CALLBACK = ctypes.CFUNCTYPE(None, ctypes.c_int)
+# Native undo storage is global to the loaded library, not to a wrapper instance.
+_NATIVE_LOCK = threading.RLock()
 
 class Organizer:
     def __init__(self, library=None):
@@ -12,7 +14,7 @@ class Organizer:
         base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
         library = Path(library) if library else base / "native" / ("libfileorg" + suffix)
         self.lib = ctypes.CDLL(str(library))
-        self.lock = threading.RLock()
+        self.lock = _NATIVE_LOCK
         self.lib.moveFile.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
         self.lib.moveFile.restype = ctypes.c_int
         self.lib.organizeFolder.argtypes = [ctypes.c_char_p, CALLBACK]
