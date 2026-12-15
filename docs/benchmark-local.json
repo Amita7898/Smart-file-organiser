@@ -1,0 +1,95 @@
+{
+  "timestamp_utc": "2026-12-15T13:05:43.598287+00:00",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "python": "3.14.0",
+  "transport": "loopback TCP, no TLS",
+  "iterations": 5,
+  "concurrency": 4,
+  "results": [
+    {
+      "replication": 1,
+      "size_mib": 16,
+      "upload_latency_seconds": 0.2716888745970209,
+      "download_latency_seconds": 0.10559734999696957,
+      "upload_mib_per_second": 58.89089136878276,
+      "download_mib_per_second": 151.51895384173153,
+      "concurrent_upload_mib_per_second": 232.92441148151016,
+      "concurrent_upload_total_seconds": 0.27476724999723956,
+      "samples_upload_seconds": [
+        0.2953454999951646,
+        0.32634158300061245,
+        0.2997863329946995,
+        0.22465929099416826,
+        0.2123116660004598
+      ],
+      "samples_download_seconds": [
+        0.12184633299330017,
+        0.11215166599868098,
+        0.0973582919978071,
+        0.09274579199700383,
+        0.10388466699805576
+      ],
+      "distribution": {
+        "node1": {
+          "objects": 7,
+          "bytes": 117440512
+        },
+        "node2": {
+          "objects": 2,
+          "bytes": 33554432
+        },
+        "node3": {
+          "objects": 0,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "replication": 3,
+      "size_mib": 16,
+      "upload_latency_seconds": 0.21346343319892186,
+      "download_latency_seconds": 0.0989782250020653,
+      "upload_mib_per_second": 74.95428964215128,
+      "download_mib_per_second": 161.65171682626297,
+      "concurrent_upload_mib_per_second": 102.26560924544287,
+      "concurrent_upload_total_seconds": 0.6258213339970098,
+      "samples_upload_seconds": [
+        0.13602758300112328,
+        0.23990129199955845,
+        0.2724477499941713,
+        0.17039804100204492,
+        0.24854249999771127
+      ],
+      "samples_download_seconds": [
+        0.1319454999975278,
+        0.12528370800282573,
+        0.07287891700252658,
+        0.08393987500312505,
+        0.08084312500432134
+      ],
+      "failure_detection_seconds": 3.274837667006068,
+      "fallback_download_seconds": 0.09541091700521065,
+      "missing_replica_recovery_seconds": 1.819247583996912,
+      "rebalance_seconds": 2.0417377919948194,
+      "distribution": {
+        "node1": {
+          "objects": 6,
+          "bytes": 100663296
+        },
+        "node2": {
+          "objects": 7,
+          "bytes": 117440512
+        },
+        "node3": {
+          "objects": 8,
+          "bytes": 134217728
+        },
+        "node4": {
+          "objects": 6,
+          "bytes": 100663296
+        }
+      }
+    }
+  ],
+  "replication_upload_latency_ratio": 0.7856907409828202
+}
