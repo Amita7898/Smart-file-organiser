@@ -59,7 +59,7 @@ Full samples, RF1 comparison, and final object/byte distribution are in [benchma
 
 ## Not validated here
 
-- Remote GitHub Actions execution or Linux runtime/build behavior after these changes. CI configuration retains the Linux Xvfb and macOS jobs and now discovers the added tests automatically.
+- Initial GitHub CI passed the macOS job and exposed a minimum-window Linux layout defect (the footer could be crowded out by font metrics). The layout now reserves footer space before the expanding body and uses a more compact action card; the layout assertion remains enabled. Final CI outcomes are linked from the pull request.
 - Real multi-computer LAN deployment, Windows execution, or mixed-platform clusters.
 - Power-loss durability, hostile-local-filesystem races, exhaustive crash injection at every instruction, long-duration stress, or production-scale capacity.
 - Automatic metadata failover, chunk-resumable transfers, per-user authorization, and backups are not implemented features.

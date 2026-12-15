@@ -56,7 +56,7 @@ page_heading(local_tab, 'A little order. A lot more space.',
              'Organize files on this computer. Your local tools work even when the storage cluster is offline.')
 local_body = Frame(local_tab, bg=BG)
 local_body.pack(fill=BOTH, expand=True, pady=(10, 20))
-actions_panel = Frame(local_body, bg=CARD, padx=24, pady=24)
+actions_panel = Frame(local_body, bg=CARD, padx=24, pady=18)
 actions_panel.pack(side=LEFT, fill=Y, padx=(0, 18))
 folders_panel = Frame(local_body, bg=CARD, padx=20, pady=24)
 folders_panel.pack(side=LEFT, fill=BOTH, expand=True)
@@ -67,7 +67,7 @@ distributed_desktop = DistributedDesktop(root, notebook)
 
 # ---------------- Progress Bar ----------------
 progress_frame = Frame(local_tab, bg="#101722")
-progress_frame.pack(fill=X, pady=(0, 8))
+progress_frame.pack(side=BOTTOM, fill=X, pady=(0, 8), before=local_body)
 
 canvas = Canvas(progress_frame, width=700, height=8, bg="#233145", bd=0, highlightthickness=0, relief='ridge')
 canvas.pack(fill=X)
@@ -290,7 +290,7 @@ def drop(event):
 # ---------------- Local action card ----------------
 Label(actions_panel, text="LOCAL WORKSPACE", font=("Helvetica", 10, "bold"), bg=CARD, fg=MUTED).pack(anchor=W)
 Label(actions_panel, text="Everything in its place", font=("Helvetica", 18, "bold"), bg=CARD, fg=TEXT).pack(anchor=W, pady=(12, 8))
-Label(actions_panel, text="Sort a file, watch a folder, or drop files\nanywhere in this window.", font=("Helvetica", 12), bg=CARD, fg=MUTED, justify=LEFT).pack(anchor=W, pady=(0, 24))
+Label(actions_panel, text="Drop files here, or choose an action.", font=("Helvetica", 12), bg=CARD, fg=MUTED, justify=LEFT).pack(anchor=W, pady=(0, 16))
 button_frame = Frame(actions_panel, bg=CARD)
 button_frame.pack(fill=X)
 
@@ -307,7 +307,8 @@ undo_button.pack(fill=X, pady=5)
 view_log_button = create_button("View local activity", view_log, '')
 view_log_button.pack(fill=X, pady=5)
 stop_auto_btn = create_button("Stop watching", stop_auto_mode, 'danger')
-Label(actions_panel, text="SAFE BY DEFAULT\nExisting files are never replaced.\nSuccessful moves can be undone this session.", font=("Helvetica", 11), bg=CARD, fg=MUTED, justify=LEFT).pack(anchor=W, pady=(30, 0))
+local_safety = Label(actions_panel, text="No overwrites. Session undo.", font=("Helvetica", 11), bg=CARD, fg=MUTED)
+local_safety.pack(anchor=W, pady=(18, 0))
 refresh_watched_folders()
 
 # Enable Drag & Drop if available

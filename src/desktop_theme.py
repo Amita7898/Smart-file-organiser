@@ -24,7 +24,7 @@ def apply_theme(root):
     style.configure('Title.TLabel', font=('Helvetica', 23, 'bold'))
     style.configure('Card.TLabel', background=CARD, foreground=MUTED)
     style.configure('Metric.TLabel', background=CARD, foreground=TEXT, font=('Helvetica', 25, 'bold'))
-    style.configure('TButton', padding=(14, 10), background='#26364a', foreground=TEXT,
+    style.configure('TButton', padding=(14, 8), background='#26364a', foreground=TEXT,
                     borderwidth=0, focusthickness=2, focuscolor=ACCENT)
     style.map('TButton', background=[('active', '#334b65'), ('disabled', CARD)],
               foreground=[('disabled', '#64768b')])

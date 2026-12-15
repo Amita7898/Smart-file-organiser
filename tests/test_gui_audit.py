@@ -47,7 +47,7 @@ class GuiAuditTests(unittest.TestCase):
     def test_four_tabs_and_local_card_bounds(self):
         self.assertEqual(4, len(self.app['notebook'].tabs()))
         self.root.geometry('980x760'); self.root.update()
-        for name in ('actions_panel', 'folders_panel', 'canvas', 'select_manual_button'):
+        for name in ('actions_panel', 'folders_panel', 'canvas', 'select_manual_button', 'view_log_button', 'local_safety'):
             widget = self.app[name]
             self.assertTrue(widget.winfo_ismapped(), name)
             self.assertLessEqual(widget.winfo_rootx() + widget.winfo_width(), self.root.winfo_rootx() + self.root.winfo_width() + 1, name)
